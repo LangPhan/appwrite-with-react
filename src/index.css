@@ -1,0 +1,279 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700&display=swap");
+
+:root {
+  --bg: #fbf8f3;
+  --bg-accent: #ffe3cc;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: #ffffff;
+  --text: #2f2a26;
+  --muted: #6e655d;
+  --brand: #0e7c7b;
+  --brand-strong: #095857;
+  --danger: #a83636;
+  --line: rgba(47, 42, 38, 0.14);
+  --shadow-soft: 0 12px 38px rgba(38, 24, 18, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 12% 10%,
+      rgba(255, 172, 129, 0.24),
+      transparent 40%),
+    radial-gradient(circle at 86% 4%,
+      rgba(14, 124, 123, 0.2),
+      transparent 36%),
+    linear-gradient(160deg,
+      var(--bg) 8%,
+      var(--bg-accent) 100%);
+  animation: pageIn 500ms ease-out;
+}
+
+.app-shell {
+  width: min(1100px, 92vw);
+  margin: 26px auto 40px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-soft);
+}
+
+.brand-link {
+  color: var(--text);
+  text-decoration: none;
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  color: var(--muted);
+  background: var(--surface-strong);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.page-shell {
+  margin-top: 20px;
+}
+
+.page-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.card,
+.auth-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+}
+
+.card {
+  padding: 18px;
+}
+
+.auth-card {
+  width: min(560px, 100%);
+  margin: 42px auto 0;
+  padding: 24px;
+}
+
+h1,
+h2 {
+  margin: 0 0 14px;
+  font-family: "Fraunces", serif;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.idea-form,
+.auth-form {
+  display: grid;
+  gap: 10px;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 124px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid color-mix(in srgb,
+      var(--brand),
+      white 64%);
+  outline-offset: 1px;
+}
+
+.auth-form>div {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    filter 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: saturate(1.05);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.btn-primary {
+  color: #f8fffe;
+  background: var(--brand);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-strong);
+}
+
+.btn-outline {
+  color: var(--text);
+  background: var(--surface-strong);
+  border-color: var(--line);
+  text-decoration: none;
+}
+
+.btn-ghost {
+  color: var(--brand-strong);
+  background: rgba(14, 124, 123, 0.08);
+  border-color: rgba(14, 124, 123, 0.2);
+}
+
+.btn-danger {
+  color: #fff7f5;
+  background: var(--danger);
+  margin-top: 8px;
+}
+
+.ideas-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.idea-item {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-strong);
+  padding: 14px;
+}
+
+.idea-title {
+  font-size: 1.03rem;
+}
+
+.idea-desc {
+  margin-top: 6px;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    width: min(100%, 95vw);
+    margin-top: 14px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .auth-card {
+    margin-top: 22px;
+    padding: 18px;
+  }
+}
