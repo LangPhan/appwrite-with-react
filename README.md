@@ -1,75 +1,103 @@
-# React + TypeScript + Vite
+# Idea Pulse
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript app for submitting and viewing ideas with Appwrite.
 
-Currently, two official plugins are available:
+The app uses:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Appwrite Web SDK for auth and table operations
+- TanStack Query for server state, caching, and mutations
+- A service + hook architecture (`services` for API calls, `hooks` for UI-facing data logic)
+- A styled UI with a top navbar showing current user state and logout action
 
-## React Compiler
+## Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Email/password login and registration
+- Session-aware navbar
+  - Shows user name (or email fallback) when logged in
+  - Logout button for current session
+- Idea submission form for authenticated users
+- Latest ideas list (up to 10 rows)
+- Remove button only for idea owners
 
-Note: This will impact Vite dev & build performances.
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19
+- TypeScript
+- Vite
+- Appwrite SDK
+- TanStack Query
+- ESLint
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Environment Variables
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Create a `.env` file in the project root:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```env
+VITE_APPWRITE_ENDPOINT=https://<your-appwrite-endpoint>/v1
+VITE_APPWRITE_PROJECT_ID=<your-project-id>
+VITE_APPWRITE_DATABASE_ID=<your-database-id>
+VITE_APPWRITE_IDEA_TABLE_ID=<your-ideas-table-id>
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Notes:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `VITE_APPWRITE_ENDPOINT` and `VITE_APPWRITE_PROJECT_ID` are used in `src/libs/appwrite.ts`.
+- `VITE_APPWRITE_DATABASE_ID` and `VITE_APPWRITE_IDEA_TABLE_ID` are used in `src/libs/services/ideas.ts`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting Started
+
+```bash
+npm install
+npm run dev
 ```
+
+Open the local URL printed by Vite (usually `http://localhost:5173`).
+
+## Scripts
+
+- `npm run dev` - Start dev server
+- `npm run build` - Type-check and build for production
+- `npm run lint` - Run ESLint
+- `npm run preview` - Preview production build
+
+## Project Structure
+
+```text
+src/
+  libs/
+    appwrite.ts            # Appwrite client/service instances
+    services/
+      auth.ts              # Auth API calls
+      ideas.ts             # Ideas table API calls
+    hooks/
+      useAuth.ts           # Auth query + mutations
+      useIdeas.ts          # Ideas query + mutations
+  pages/
+    Home.tsx               # Submit/list/remove ideas
+    Login.tsx              # Login/register page
+  App.tsx                  # Navbar and page switch
+  index.css                # App styling
+  main.tsx                 # QueryClient provider bootstrap
+```
+
+## Data Flow
+
+1. UI calls hook functions from `useAuth` and `useIdeas`.
+2. Hooks call service-layer functions in `libs/services/*`.
+3. Services call Appwrite SDK methods.
+4. TanStack Query cache updates keep UI in sync after mutations.
+
+## Appwrite Setup Checklist
+
+- Create an Appwrite project.
+- Create a database and an ideas table.
+- Add columns used by this app:
+  - `userId` (string)
+  - `title` (string)
+  - `description` (string)
+- Configure permissions so authenticated users can create/read rows and owners can delete their own rows.
+
+## Notes
+
+- Routing currently uses simple `window.location.pathname` checks (`/` and `/login`).
+- If you want SPA-style navigation, migrate to React Router in a future update.
